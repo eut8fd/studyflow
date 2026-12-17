@@ -1,0 +1,689 @@
+/* --- выбор группы и недели --------------------------------------------- */
+
+.schedule-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.groups__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.groups__item:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.groups__item.is-on {
+  border-color: var(--accent);
+  background: var(--accent-softer);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.groups__name {
+  font-weight: 650;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: -0.01em;
+}
+
+.groups__name svg {
+  color: var(--accent);
+}
+
+.groups__count {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.groups-select {
+  display: none;
+}
+
+.schedule-controls__other {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.schedule-controls__other-actions {
+  display: inline-flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.weeknav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weeknav__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weeknav__select {
+  flex: 1;
+  max-width: 380px;
+}
+
+.weeknav__today {
+  margin-left: auto;
+}
+
+.weekstrip {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(32px, 1fr));
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+
+.weekstrip::-webkit-scrollbar {
+  display: none;
+}
+
+.weekstrip__item {
+  position: relative;
+  height: 34px;
+  min-width: 32px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.weekstrip__item:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* Предварительные недели — пунктир, как «черновик» */
+.weekstrip__item.is-prelim {
+  border-style: dashed;
+}
+
+.weekstrip__item.is-current::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.weekstrip__item.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+  color: var(--on-accent);
+}
+
+.weekstrip__item.is-on.is-current::after {
+  background: var(--on-accent);
+}
+
+/* --- сводка недели ---------------------------------------------------- */
+
+.week-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 6px;
+}
+
+.week-summary__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.week-summary__title > svg {
+  color: var(--accent);
+}
+
+.week-summary__title h2 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.week-summary__title h2 span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  letter-spacing: 0;
+}
+
+.week-summary__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.week-summary__total {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* --- карточка занятия -------------------------------------------------- */
+
+.lesson {
+  --c: var(--accent);
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: 14px;
+  padding: var(--row-pad) 14px var(--row-pad) 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  text-align: left;
+}
+
+.lesson::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--c);
+}
+
+.lesson:hover {
+  border-color: color-mix(in srgb, var(--c) 45%, var(--border));
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.lesson.is-past {
+  opacity: 0.62;
+}
+
+.lesson.is-now {
+  border-color: color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 6%, var(--surface));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent);
+}
+
+.lesson__time {
+  display: flex;
+  flex-direction: column;
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.lesson__time b {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.lesson__time span {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.lesson__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lesson__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.lesson__type {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--c) 11%, transparent);
+  color: var(--text-2);
+  font-weight: 550;
+}
+
+.lesson__clock {
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 650;
+  color: var(--success-text);
+}
+
+.lesson__live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  --c: var(--success);
+  animation: pulse 1.8s infinite;
+}
+
+.lesson__name {
+  font-weight: 620;
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.lesson__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.lesson__meta span,
+.lesson__with {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lesson__meta svg,
+.lesson__with svg {
+  color: var(--text-3);
+}
+
+.lesson__with {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.lesson--compact {
+  padding: 8px 10px 9px 12px;
+  height: 100%;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 5%, var(--surface));
+}
+
+.lesson--compact::before {
+  width: 3px;
+}
+
+.lesson--compact .lesson__name {
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lesson--compact .lesson__meta {
+  font-size: 12px;
+}
+
+.lesson--compact .lesson__type {
+  font-size: 11px;
+}
+
+/* --- сетка недели ----------------------------------------------------- */
+
+.wgrid {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.wgrid__row {
+  display: grid;
+  grid-template-columns: 64px repeat(var(--days), minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+
+.wgrid__row:last-child {
+  border-bottom: 0;
+}
+
+.wgrid__row--head {
+  background: var(--surface-2);
+}
+
+.wgrid__corner {
+  border-right: 1px solid var(--border);
+}
+
+.wgrid__day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-right: 1px solid var(--border);
+  line-height: 1.25;
+}
+
+.wgrid__day:last-child {
+  border-right: 0;
+}
+
+.wgrid__dname {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-3);
+}
+
+.wgrid__date {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.wgrid__count {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.wgrid__day.is-today {
+  background: var(--accent-soft);
+}
+
+.wgrid__day.is-today .wgrid__dname,
+.wgrid__day.is-today .wgrid__date {
+  color: var(--accent-text);
+}
+
+.wgrid__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 8px 4px;
+  border-right: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-2);
+}
+
+.wgrid__slot b {
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.wgrid__cell {
+  padding: 6px;
+  border-right: 1px solid var(--border);
+  min-height: 88px;
+  min-width: 0;
+}
+
+.wgrid__cell:last-child {
+  border-right: 0;
+}
+
+.wgrid__cell.is-today {
+  background: var(--accent-softer);
+}
+
+/* --- список по дням --------------------------------------------------- */
+
+.daylist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+.day {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.day.is-today {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 1px var(--accent-border), var(--shadow-sm);
+}
+
+.day__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.day__head h3 {
+  font-size: 15px;
+  font-weight: 650;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.day__date {
+  font-size: 13px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.day__today {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--on-accent);
+  background: var(--accent);
+  padding: 1px 8px;
+  border-radius: 999px;
+  align-self: center;
+}
+
+.day__count {
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.day__lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day__empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* --- подробности занятия ---------------------------------------------- */
+
+.lesson-modal__stripe {
+  height: 4px;
+  border-radius: 2px;
+  margin: -6px 0 14px;
+  width: 56px;
+}
+
+/* --- адаптивность ----------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .wgrid__row {
+    grid-template-columns: 54px repeat(var(--days), minmax(0, 1fr));
+  }
+
+  .lesson--compact .lesson__type {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .groups {
+    display: none;
+  }
+
+  .groups-select {
+    display: block;
+  }
+
+  .weeknav__row {
+    flex-wrap: wrap;
+  }
+
+  .weeknav__select {
+    flex: 1 1 0;
+    max-width: none;
+    order: 0;
+  }
+
+  .weeknav__today {
+    flex-basis: 100%;
+    justify-content: center;
+    order: 3;
+    margin-left: 0;
+  }
+
+  .daylist {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .weekstrip {
+    display: flex;
+  }
+
+  .weekstrip__item {
+    flex: 0 0 36px;
+  }
+
+  .lesson {
+    gap: 12px;
+    padding-left: 14px;
+  }
+
+  .week-summary__title h2 {
+    font-size: 17px;
+  }
+}
+
+/* --- переход по дням (телефон) ----------------------------------------- */
+
+.dayjump {
+  position: sticky;
+  top: calc(var(--topbar-h) + env(safe-area-inset-top));
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 0;
+  margin: -4px 0 0;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+.dayjump__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  line-height: 1.2;
+}
+
+.dayjump__item span {
+  font-size: 11px;
+  color: var(--text-3);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dayjump__item b {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.dayjump__item i {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.dayjump__item i.is-empty {
+  color: var(--text-3);
+}
+
+.dayjump__item.is-today {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.day {
+  scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top) + 80px);
+}

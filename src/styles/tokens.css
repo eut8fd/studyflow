@@ -1,0 +1,105 @@
+/* Дизайн-токены. Акцент задаётся из настроек (--accent), всё производное —
+   через color-mix, поэтому смена акцента перекрашивает интерфейс целиком. */
+
+:root {
+  color-scheme: light;
+  --accent: #7257d9;
+  --accent-hover: color-mix(in srgb, var(--accent) 86%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-softer: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 30%, transparent);
+  --accent-text: color-mix(in srgb, var(--accent) 82%, #000);
+  --on-accent: #fff;
+
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface-2: #f4f5f9;
+  --surface-3: #eceef4;
+  --surface-hover: #f6f7fb;
+  --border: #e7e8ef;
+  --border-strong: #d8dae4;
+  --text: #14151a;
+  --text-2: #565b6b;
+  --text-3: #8a8fa0;
+
+  --success: #16a34a;
+  --success-soft: color-mix(in srgb, var(--success) 11%, transparent);
+  --success-text: #157a3a;
+  --warning: #d97706;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --warning-text: #a15c07;
+  --danger: #dc2626;
+  --danger-soft: color-mix(in srgb, var(--danger) 9%, transparent);
+  --danger-text: #b91c1c;
+  --info: #2563eb;
+
+  --prio-high: #dc2626;
+  --prio-medium: #d97706;
+  --prio-low: #8a8fa0;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  --shadow-xs: 0 1px 2px rgba(20, 21, 26, 0.04);
+  --shadow-sm: 0 1px 2px rgba(20, 21, 26, 0.04), 0 1px 3px rgba(20, 21, 26, 0.04);
+  --shadow: 0 2px 4px -1px rgba(20, 21, 26, 0.04), 0 4px 12px -2px rgba(20, 21, 26, 0.06);
+  --shadow-lg: 0 16px 40px -12px rgba(20, 21, 26, 0.22), 0 4px 12px -4px rgba(20, 21, 26, 0.08);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+
+  --font: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --sidebar-w: 256px;
+  --topbar-h: 60px;
+  --content-max: 1240px;
+
+  /* Плотность: компактный режим уменьшает отступы, а не шрифт */
+  --pad-card: 20px;
+  --gap: 16px;
+  --row-pad: 12px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 180ms;
+}
+
+:root[data-density='compact'] {
+  --pad-card: 14px;
+  --gap: 12px;
+  --row-pad: 8px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --accent-hover: color-mix(in srgb, var(--accent) 86%, #fff);
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --accent-softer: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 45%, transparent);
+  --accent-text: color-mix(in srgb, var(--accent) 55%, #fff);
+
+  --bg: #0e0f13;
+  --surface: #16171d;
+  --surface-2: #1c1e25;
+  --surface-3: #252731;
+  --surface-hover: #1d1f27;
+  --border: #262833;
+  --border-strong: #343746;
+  --text: #ecedf2;
+  --text-2: #a5a9b8;
+  --text-3: #6f7484;
+
+  --success: #22c55e;
+  --success-text: #4ade80;
+  --warning: #f59e0b;
+  --warning-text: #fbbf24;
+  --danger: #ef4444;
+  --danger-text: #f87171;
+  --info: #60a5fa;
+  --prio-high: #f87171;
+  --prio-medium: #fbbf24;
+  --prio-low: #6f7484;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}

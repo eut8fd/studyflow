@@ -1,0 +1,369 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.stats-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+.stats-cols__wide {
+  grid-column: 1 / -1;
+}
+
+.chart-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-2);
+  background: var(--surface);
+}
+
+.chart-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* --- сегментная полоса ------------------------------------------------- */
+
+.segbar {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+}
+
+.segbar__part {
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  min-width: 4px;
+  transition: width 400ms var(--ease);
+}
+
+.segbar__part span {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.segbar__empty {
+  flex: 1;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.legend {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend__icon {
+  color: var(--text-3);
+}
+
+.legend b {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* --- шкалы ------------------------------------------------------------ */
+
+.meters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) minmax(0, 1fr) minmax(64px, auto);
+  align-items: center;
+  gap: 14px;
+}
+
+.meter__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.meter__name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meter__name i {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.meter__track {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--meter-color, var(--accent)) 14%, transparent);
+  overflow: hidden;
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--meter-color, var(--accent));
+  transition: width 400ms var(--ease);
+}
+
+.meter__figure {
+  font-size: 12.5px;
+  color: var(--text-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* --- столбцы ---------------------------------------------------------- */
+
+.cchart {
+  --h: 180px;
+}
+
+.cchart__plot {
+  position: relative;
+  height: var(--h);
+  margin-left: 26px;
+}
+
+.cchart__grid {
+  position: absolute;
+  inset: 0;
+}
+
+.cchart__tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border);
+}
+
+.cchart__tick span {
+  position: absolute;
+  left: -26px;
+  top: -8px;
+  width: 20px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cchart__band {
+  position: absolute;
+  top: -4px;
+  bottom: 0;
+  background: color-mix(in srgb, var(--warning) 7%, transparent);
+  border-top: 1.5px dashed color-mix(in srgb, var(--warning) 55%, transparent);
+  border-radius: 6px 6px 0 0;
+}
+
+.cchart.has-band .cchart__plot {
+  margin-top: 22px;
+}
+
+/* Подпись диапазона — над графиком, чтобы не спорить с подписями столбцов */
+.cchart__band span {
+  position: absolute;
+  left: 0;
+  top: -20px;
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--warning-text);
+  white-space: nowrap;
+}
+
+.cchart__cols {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.cchart__col {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  outline: none;
+  cursor: default;
+}
+
+.cchart__bar {
+  position: relative;
+  width: min(24px, 62%);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  transition: height 400ms var(--ease), background-color var(--dur) var(--ease);
+}
+
+.cchart__bar.is-zero {
+  min-height: 0;
+}
+
+.cchart__col.is-highlight .cchart__bar,
+.cchart__col.is-hover .cchart__bar {
+  background: var(--accent);
+}
+
+.cchart__col:focus-visible .cchart__bar {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cchart__value {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cchart__tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+  animation: fade-in 120ms var(--ease);
+}
+
+.cchart__tip b {
+  font-weight: 650;
+}
+
+.cchart__tip span {
+  opacity: 0.75;
+}
+
+.cchart__col:first-child .cchart__tip {
+  left: 0;
+  transform: none;
+}
+
+.cchart__col:last-child .cchart__tip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.cchart__labels {
+  display: flex;
+  margin-left: 26px;
+  margin-top: 6px;
+}
+
+.cchart__labels span {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.cchart__labels span.is-highlight {
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+@media (max-width: 1180px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid > :nth-child(3) {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .meter {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+  }
+
+  .meter__track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .cchart__labels span {
+    font-size: 10px;
+  }
+
+  .cchart__band span {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,19 @@
+# Netlify: в настройках сайта укажите Base directory = studyflow
+# (или разместите папку как отдельный репозиторий — тогда base не нужен).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Навигация в приложении — через #/адрес, поэтому любой путь отдаёт index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
